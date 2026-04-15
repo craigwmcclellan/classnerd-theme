@@ -1,0 +1,32 @@
+<aside class="sidebar">
+
+    <!-- Profile widget -->
+    <div class="sidebar-widget">
+        {{ if .Site.Author.avatar }}
+        <img class="profile-avatar" src="{{ .Site.Author.avatar }}" alt="{{ .Site.Title }}">
+        {{ end }}
+        <div class="profile-name">{{ .Site.Title }}</div>
+        {{ if .Site.Params.about_me }}
+        <p class="profile-bio">{{ .Site.Params.about_me }}</p>
+        {{ end }}
+    </div>
+
+    <!-- Categories widget -->
+    {{ $categories := .Site.Taxonomies.categories }}
+    {{ if $categories }}
+    <div class="sidebar-widget">
+        <div class="widget-label">Categories</div>
+        <ul class="categories-list">
+            {{ range $name, $taxonomy := $categories }}
+            <li>
+                <a href="{{ "/categories/" | absURL }}{{ $name | urlize }}/">
+                    <span>{{ $name | humanize }}</span>
+                    <span class="cat-count">{{ len $taxonomy }}</span>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+    {{ end }}
+
+</aside>

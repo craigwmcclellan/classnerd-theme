@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "title": "The Class Nerd",
+  "description": "A warm, editorial micro.blog theme with sage green accents, serif typography, and a two-column sidebar layout.",
+  "includes": [
+    "/css/style.css"
+  ],
+  "fields": [
+    {
+      "name": "about_me",
+      "label": "Sidebar bio",
+      "type": "string",
+      "placeholder": "A short sentence or two about you."
+    }
+  ]
+}

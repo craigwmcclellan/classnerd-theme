@@ -1,0 +1,37 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &middot; {{ .Site.Title }}{{ end }}</title>
+
+    {{ if .Description }}
+        <meta name="description" content="{{ .Description }}">
+    {{ else if .Site.Params.description }}
+        <meta name="description" content="{{ .Site.Params.description }}">
+    {{ end }}
+
+    <!-- Canonical & feeds -->
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "feed.xml" | absURL }}">
+    <link rel="alternate" type="application/json" title="{{ .Site.Title }}" href="{{ "feed.json" | absURL }}">
+
+    <!-- IndieWeb endpoints -->
+    {{ partial "microblog_head.html" . }}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <!-- Theme stylesheet -->
+    <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
+
+    <!-- Plugin CSS -->
+    {{ range .Site.Params.plugins_css }}
+        <link rel="stylesheet" href="{{ . }}">
+    {{ end }}
+
+    <!-- Plugin HTML (head) -->
+    {{ range $filename := .Site.Params.plugins_html }}
+        {{ partial $filename $ }}
+    {{ end }}
+</head>

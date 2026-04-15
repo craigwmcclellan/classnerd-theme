@@ -1,0 +1,7 @@
+name = "The Class Nerd"
+license = "MIT"
+description = "A warm, editorial micro.blog theme with sage green accents, Playfair Display + Lora typography, and a two-column sidebar layout."
+min_version = "0.55.0"
+
+[author]
+  name = "Craig McClellan"

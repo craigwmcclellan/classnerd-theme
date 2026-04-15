@@ -1,0 +1,46 @@
+{{ define "main" }}
+<div class="post-feed">
+    {{ range .Paginator.Pages }}
+    <article class="post-entry {{ if not .Title }}micro{{ end }} h-entry">
+
+        {{ if .Title }}
+        <!-- Long-form post -->
+        <h2 class="post-title p-name">
+            <a class="u-url" href="{{ .Permalink }}">{{ .Title }}</a>
+        </h2>
+        <div class="post-meta">
+            <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                {{ .Date.Format "January 2, 2006" }}
+            </time>
+        </div>
+        {{ if .Summary }}
+        <div class="post-excerpt e-content">{{ .Summary }}</div>
+        {{ end }}
+        <a class="read-more" href="{{ .Permalink }}">Continue reading &rarr;</a>
+
+        {{ else }}
+        <!-- Micro-post -->
+        <div class="post-body e-content">{{ .Content }}</div>
+        <div class="post-meta">
+            <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                <a class="u-url" href="{{ .Permalink }}">{{ .Date.Format "January 2, 2006" }}</a>
+            </time>
+        </div>
+        {{ end }}
+
+    </article>
+    {{ end }}
+
+    <!-- Pagination -->
+    {{ if or .Paginator.HasPrev .Paginator.HasNext }}
+    <nav class="pagination">
+        {{ if .Paginator.HasNext }}
+        <a class="pagination-older" href="{{ .Paginator.Next.URL }}">Older &rarr;</a>
+        {{ end }}
+        {{ if .Paginator.HasPrev }}
+        <a class="pagination-newer" href="{{ .Paginator.Prev.URL }}">&larr; Newer</a>
+        {{ end }}
+    </nav>
+    {{ end }}
+</div>
+{{ end }}
